@@ -20,7 +20,7 @@ La separazione netta tra il package `model` (che gestisce lo stato di `Player` e
 
 Il progetto rispetta i requisiti di estendibilità multi-dispositivo grazie all'architettura adottata:
 
-- **Model Indipendente**: Le classi di dominio (`GameEngine`, `Player`, `ScoreManager`) sono completamente dis accoppiate dalle librerie grafiche JavaFX. Questo consente il potenziale riutilizzo della logica di gioco su differenti piattaforme (es. client a riga di comando per testing, applicazioni mobile o Web).
+- **Model Indipendente**: Le classi di dominio (`GameEngine`, `Player`, `ScoreManager`) sono completamente disaccoppiate dalle librerie grafiche JavaFX. Questo consente il potenziale riutilizzo della logica di gioco su differenti piattaforme (es. client a riga di comando per testing, applicazioni mobile o Web).
 - **Gestione degli Eventi e Controller**: Il coordinamento centralizzato in `GameController` permette di gestire i flussi di schermata e gli input utente in modo modulare, facilitando l'eventuale porting o la riscrittura dello strato di presentazione.
 
 ---
