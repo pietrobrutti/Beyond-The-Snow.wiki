@@ -1,38 +1,34 @@
 # Estendibilità e Sviluppi Futuri
 
-La progettazione dell'applicazione è stata guidata dall'obiettivo di garantire la massima flessibilità, facilitando sia l'integrazione di nuove funzionalità sia il futuro porting su piattaforme diverse.
+La progettazione dell'applicazione è stata guidata dall'obiettivo di garantire la massima flessibilità, facilitando sia l'integrazione di nuove funzionalità legate all'ambientazione di Niflheim sia la portabilità del codice.
 
 ---
 
 ## 1. Meccanismi di Estendibilità del Codice
 
-### Introduzione di Nuovi Elementi sulla Mappa
-Grazie all'uso dell'enum `EnemyType`, l'aggiunta di una nuova tipologia di nemico non richiede modifiche alla classe `Enemy` o alla logica di combattimento:
-- È sufficiente aggiungere una nuova voce all'enumeratore specificando nome, punti vita base, forza d'attacco, tempo di cooldown, percorso dell'immagine e colore dell'effetto visivo (glow).
-- È necessario aggiungere il nuovo tipo di nemico anche nell'enumeratore `CellType` che tiene conto di tutti i tipi che una cella può assumere.
+### Introduzione di Nuovi Elementi e Nemici sulla Mappa
+Grazie alla modularità del package `model` e in particolare della griglia:
+- L'aggiunta di nuove tipologie di caselle o ostacoli sfrutta l'enumeratore `CellType`, consentendo di definire nuovi elementi interattivi (es. trappole di ghiaccio, sorgenti termali, cristalli magici) senza alterare la struttura del motore di gioco (`GameEngine`).
+- La gestione delle coordinate tramite la classe `Position` e della mappa bidimensionale tramite `GridMap` permette di inserire entità dinamiche in modo scalabile.
 
-### Espansione della Mappa e Nuovi Oggetti Interattivi
-La matrice di gioco in `GridMap` è disaccoppiata dalla visualizzazione grafica in `GameView`. Ciò rende immediata l'introduzione di nuovi tipi di caselle (es. Casse del tesoro, Pozioni di cura, Trappole, Monete):
-- È sufficiente estendere l'enum `CellType` e aggiungere la relativa gestione della collisione nel metodo di controllo dei movimenti all'interno del `GameController`.
+### Disaccoppiamento tra Logica e Interfaccia
+La separazione netta tra il package `model` (che gestisce lo stato di `Player` e le regole di sopravvivenza al gelo) e il package `view` (con le schermate JavaFX come `BattleView`, `GameView`, `MainMenuView`) garantisce che qualsiasi modifica alla grafica o ai layout non impatti le logiche di dominio.
 
 ---
 
 ## 2. Portabilità su Altre Piattaforme
 
-Il progetto rispetta i requisiti di estendibilità multi-dispositivo grazie alla rigida separazione architetturale MVC:
+Il progetto rispetta i requisiti di estendibilità multi-dispositivo grazie all'architettura adottata:
 
-- **Model Agnostico**: Il pacchetto Model (con classi come `Player`, `ScoreManager`, `GridMap`) non ha alcuna dipendenza dalle librerie grafiche JavaFX. Può essere riutilizzato senza alcuna modifica in:
-  - Un'applicazione Web.
-  - Un'applicazione Mobile Android.
-  - Un'applicazione a riga di comando (CLI) per testing rapido.
-- **Sostituzione dello strato View**: Poiché la View comunica con il Controller esclusivamente tramite callback/listener, l'interfaccia JavaFX può essere sostituita da un'altra tecnologia di frontend lasciando inalterata la logica dei controllori e delle entità.
+- **Model Indipendente**: Le classi di dominio (`GameEngine`, `Player`, `ScoreManager`) sono completamente dis accoppiate dalle librerie grafiche JavaFX. Questo consente il potenziale riutilizzo della logica di gioco su differenti piattaforme (es. client a riga di comando per testing, applicazioni mobile o Web).
+- **Gestione degli Eventi e Controller**: Il coordinamento centralizzato in `GameController` permette di gestire i flussi di schermata e gli input utente in modo modulare, facilitando l'eventuale porting o la riscrittura dello strato di presentazione.
 
 ---
 
 ## 3. Sviluppi Futuri e Release Successive
 
-Per le versioni successive dell'applicativo sono state individuate le seguenti evoluzioni naturali:
+Per le versioni successive di *Beyond the Snow: Niflheim* sono state individuate le seguenti evoluzioni naturali:
 
-- **Sistema di Inventario e Oggetti**: Implementazione di classi dedicate per consentire all'Eroe di raccogliere equipaggiamenti, armi o consumabili dalla mappa.
-- **Mappe Dinamiche e Livelli Progressivi**: Generazione di mappe con dimensioni variabili e ostacoli avanzati prima di raggiungere l'obiettivo finale.
-- **Persistenza Avanzata**: Estensione dello `ScoreManager` per supportare il salvataggio dei punteggi su database relazionali locali o remoti.
+- **Potenziamento del Sistema di Sopravvivenza**: Introduzione di nuove statistiche o consumabili per la gestione della resistenza al freddo estremo dell'Eroe.
+- **Mappe Dinamiche Avanzate**: Implementazione di generatori procedurali con livelli di difficoltà crescenti e biomi multipli all'interno della griglia di gioco.
+- **Persistenza Evoluta**: Estensione di `ScoreManager` per supportare database relazionali locali o la sincronizzazione online dei punteggi e delle classifiche.
