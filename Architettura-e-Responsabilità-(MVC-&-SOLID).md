@@ -1,5 +1,4 @@
-# Architettura e Responsabilità (MVC & SOLID)
-
+# Architettura e Responsabilità 
 L'architettura del software è stata progettata seguendo rigorosamente il pattern **MVC (Model-View-Controller)** e applicando i principi **SOLID** per garantire una netta separazione delle responsabilità, un codice pulito, altamente manutenibile e predisposto all'estendibilità futura dell'applicazione.
 
 ---
