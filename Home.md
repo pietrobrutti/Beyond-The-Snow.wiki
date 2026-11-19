@@ -15,7 +15,7 @@
   - L'Eroe può scegliere di attaccare, usare abilità magiche o difendersi dagli attacchi delle creature ostili.
 - **Varietà di Nemici**:
   - Presenza di tipologie distinte di nemici (creature del gelo, giganti, spiriti, ecc.).
-  - Ciascun nemico è caratterizzato da statistiche di attacco, punti vita, frequenza d'azione e glow visivo differenti.
+  - Ciascun nemico è caratterizzato da statistiche di attacco, punti vita, frequenza d'azione differenti.
 - **Gestione della sopravvivenza (HP e Gelo)**:
   - Monitoraggio costante di una doppia statistica vitale: **Punti Vita (HP)** e **Resistenza al Gelo**. L'esaurimento di *una qualsiasi* di queste due risorse conduce direttamente alla schermata di sconfitta (`GameOverView`).
   - Sfruttamento degli accampamenti e della magia del fuoco sparsi sulla mappa per non soccombere al freddo estremo.
