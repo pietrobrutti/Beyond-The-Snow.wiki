@@ -8,7 +8,7 @@ In conformità con i requisiti di trasparenza stabiliti per la valutazione del p
 
 ### ChatGPT (OpenAI)
 - **Supporto Teorico e Concettuale**: Utilizzato come risorsa di affiancamento per approfondire la corretta applicazione del pattern MVC (Model-View-Controller), le best practice di disaccoppiamento dei componenti, la separazione tra View e Controller tramite listener/callback e la gestione degli eventi asincroni in ambiente JavaFX.
-- **Generazione Asset Grafici**: Impiegato per la creazione delle risorse visive del gioco, tra cui gli sfondi della griglia e le illustrazioni dei personaggi (Eroe, Goblin, Gigante, Strega, Mago, Drago).
+- **Generazione Asset Grafici**: Impiegato per la creazione delle risorse visive del gioco, tra cui gli sfondi della griglia e le illustrazioni dei personaggi (Eroe, Goblin, Troll, Re, Mago).
 
 ### GitHub Copilot (GitHub/OpenAI)
 - **Autocompletamento del Codice**: Utilizzato all'interno dell'IDE per velocizzare la stesura di blocchi di codice ripetitivi (getter, setter, costruttori e strutture dati di base).
