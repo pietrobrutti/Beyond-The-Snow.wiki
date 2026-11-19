@@ -9,7 +9,7 @@
 - **Mappa esplorabile (10x10)**:
   - La generazione della mappa di gioco è randomica e completamente diversa partita per partita.
   - Il posizionamento delle creature ostili e delle risorse avviene in maniera dinamica.
-  - Sono esclusi dalla generazione casuale l'eroe, gli accampamenti, le creature chiave e l'obiettivo finale delle rune.
+  - L'eroe ha posizione fissa.
 - **Combattimento Eroe VS Nemici**:
   - Scontri gestiti da cicli temporizzati o a turni strategici all'interno della schermata dedicata (`BattleView`).
   - L'Eroe può scegliere di attaccare, usare abilità magiche o difendersi dagli attacchi delle creature ostili.
